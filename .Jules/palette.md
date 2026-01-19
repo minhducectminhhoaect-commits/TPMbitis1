@@ -1,0 +1,3 @@
+## 2024-05-23 - Retrofitting Accessibility on Legacy Modals
+**Learning:** Legacy single-file HTML apps often use `div.hidden` for modals without any semantic roles, making them invisible to screen readers as dialogs. Additionally, compact HTML with long lines makes standard diff-based patching risky due to context matching issues (CRLF vs LF).
+**Action:** Always verify line endings before patching. Use precise, script-based string replacement for high-risk, long-line files to ensure attributes like `role="dialog"` and `aria-labelledby` are injected correctly without breaking surrounding layout.
