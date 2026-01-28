@@ -1,0 +1,3 @@
+## 2024-10-27 - Dashboard Refresh Architecture
+**Learning:** The dashboard architecture tightly coupled data fetching with data filtering/rendering (`loadDashboardData` did both). This caused every filter change to trigger a redundant API call (N requests for N interactions).
+**Action:** Separate data acquisition (`loadDashboardData`) from data processing (`processDashboardData`). Cache the raw API response and only re-fetch when explicitly requested or when data might be stale (e.g., screen switch). Additionally, invariant computations (like parsing fixed date ranges) should be hoisted out of filter loops.
