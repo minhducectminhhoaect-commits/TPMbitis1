@@ -1,0 +1,3 @@
+## 2024-05-22 - Dashboard Fetch Optimization
+**Learning:** The `loadDashboardData` function was re-fetching the entire dataset on every client-side filter change, causing unnecessary network latency and server load. Additionally, `new Date()` was being called repeatedly inside filter loops, adding CPU overhead.
+**Action:** Implemented a caching mechanism (`dashboardCache`) to store fetched data and reused it for filtering. Also pre-parsed date strings into Date objects during the fetch phase to avoid repetitive parsing during rendering. Always check if "filter" buttons are triggering network requests when they should be client-side only.
