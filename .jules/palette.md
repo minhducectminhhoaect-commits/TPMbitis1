@@ -1,0 +1,3 @@
+## 2024-05-22 - Missing Loading States and Labels
+**Learning:** The application relied heavily on `placeholder` text instead of explicit `<label>` elements, which is a major accessibility issue as context is lost once the user types. Additionally, critical async actions (like creating a report) lacked loading states, leading to potential double-submissions and poor user feedback.
+**Action:** Always wrap form inputs with explicit labels (using `.input-label` class for consistency) and pass the button element to the `post` utility to handle loading states automatically. This pattern ensures both accessibility and robust interaction feedback with minimal code duplication.
