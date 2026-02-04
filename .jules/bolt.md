@@ -1,0 +1,3 @@
+## 2024-05-22 - Dashboard Re-fetching Bottleneck
+**Learning:** The Dashboard was re-fetching the entire dataset from the Google Apps Script API every time a client-side filter (Date, Line, VSM) was applied. This caused significant latency and unnecessary network traffic.
+**Action:** Implemented a `dashboardCache` to store the API response. Separated data fetching (`loadDashboardData`) from data processing/filtering (`processDashboardData`). Now, filtering only operates on the cached data, and network requests are only made on initial load or explicit refresh. Pre-calculated date objects during fetch to avoid repeated parsing during filtering (O(N) vs O(N*Filters)).
