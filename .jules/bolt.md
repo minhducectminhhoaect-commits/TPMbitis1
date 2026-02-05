@@ -1,0 +1,3 @@
+## 2024-05-23 - Dashboard Caching Optimization
+**Learning:** The dashboard was re-fetching the entire dataset from Google Apps Script (slow API) on every client-side filter change (Date/Line). This created significant latency. Separation of data fetching from data processing is critical for dashboards with client-side filters.
+**Action:** Implemented a global `dashboardCache` and split logic into `loadDashboardData(force)` and `processDashboardData()`. Also pre-parsed Date strings during the initial fetch to avoid repeated `new Date()` calls inside the render loop, which is a common JS performance pitfall.
